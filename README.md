@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DocPOC Admin Dashboard
+
+A modern, lightweight admin dashboard built with Next.js, TypeScript, Tailwind CSS, and Heroicons.
+
+## Features
+
+- **Admin Dashboard**: Overview with statistics and quick actions
+- **User Management**: View, edit, and manage registered users
+- **Clinic Management**: Manage registered clinics and their details
+- **Pending Verification**: Review and approve users with pending documents
+- **Dark/Light Mode**: Toggle between dark and light themes
+- **Responsive Design**: Works on desktop and mobile devices
+- **Modern UI**: Built with Heroicons and Tailwind CSS
+
+## Pages
+
+- `/admin` - Main dashboard with overview
+- `/admin/users` - Registered users management
+- `/admin/clinics` - Registered clinics management  
+- `/admin/pending` - Pending verification users
+
+## Components
+
+- `AdminLayout` - Main layout with sidebar and header
+- `AdminSidebar` - Navigation sidebar with menu items
+- `AdminHeader` - Top header with dark mode toggle and user menu
+- `AdminDashboard` - Dashboard overview with stats and actions
+- `RegisteredUsers` - Users table with search and filter
+- `RegisteredClinics` - Clinics grid view
+- `PendingVerification` - Pending users with approval actions
+
+## API Integration
+
+The dashboard integrates with the DocPOC API endpoints:
+
+- `GET /admin/users/pending-documents` - Fetch pending verification users
+- `GET /admin/users` - Fetch all registered users
+- `GET /admin/clinics` - Fetch all registered clinics
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
+2. Run the development server:
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Navigate to `/admin` to access the dashboard
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Dependencies
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js 15
+- React 19
+- TypeScript
+- Tailwind CSS
+- Heroicons
+- Headless UI
 
-## Learn More
+## Customization
 
-To learn more about Next.js, take a look at the following resources:
+- Update API endpoints in the component files
+- Modify the sidebar menu items in `AdminSidebar.tsx`
+- Customize the dashboard stats in `AdminDashboard.tsx`
+- Adjust styling using Tailwind CSS classes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Authentication
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The dashboard uses the `admin_token` from localStorage for API authentication. Ensure this token is set when accessing admin routes.
