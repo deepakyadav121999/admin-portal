@@ -290,30 +290,30 @@ const AdminDashboard = () => {
       {loading ? (
         <PageHeaderSkeleton />
       ) : (
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold text-dark dark:text-white">
-              Welcome to Admin Dashboard
-            </h1>
-            <p className="text-gray-600 dark:text-gray-400">
-              Manage clinics, users, and verifications
-            </p>
-          </div>
-          <button
-            onClick={fetchDashboardStats}
-            disabled={loading}
-            className="px-4 py-2 bg-primary text-white rounded-md hover:bg-primary-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
-          >
-            {loading ? (
-              <>
-                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                Loading...
-              </>
-              ) : (
-                'Refresh Data'
-              )}
-          </button>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-dark dark:text-white">
+            Welcome to Admin Dashboard
+          </h1>
+          <p className="text-gray-600 dark:text-gray-400">
+            Manage clinics, users, and verifications
+          </p>
         </div>
+        <button
+          onClick={fetchDashboardStats}
+          disabled={loading}
+          className="px-4 py-2 bg-primary text-white rounded-md hover:bg-primary-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+        >
+          {loading ? (
+            <>
+              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+              Loading...
+            </>
+          ) : (
+            'Refresh Data'
+          )}
+        </button>
+      </div>
       )}
 
       {/* Stats Cards */}
@@ -325,41 +325,41 @@ const AdminDashboard = () => {
           ))
         ) : (
           dashboardStats.map((stat, index) => (
-            <div
-              key={index}
-              className="rounded-lg border border-stroke bg-white p-6 shadow-sm dark:border-dark-3 dark:bg-dark-2"
-            >
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                    {stat.title}
-                  </p>
-                  <div className="text-2xl font-bold text-dark dark:text-white">
+          <div
+            key={index}
+            className="rounded-lg border border-stroke bg-white p-6 shadow-sm dark:border-dark-3 dark:bg-dark-2"
+          >
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
+                  {stat.title}
+                </p>
+                <div className="text-2xl font-bold text-dark dark:text-white">
                     {stat.value}
-                  </div>
                 </div>
-                {stat.icon}
               </div>
-              <div className="mt-4">
-                <span
-                  className={`text-sm font-medium flex items-center gap-1 ${
-                    stat.changeType === "positive"
-                      ? "text-green-600"
-                      : "text-red-600"
-                  }`}
-                >
-                  {stat.changeType === "positive" ? (
-                    <ArrowUpIcon className="h-3 w-3" />
-                  ) : (
-                    <ArrowDownIcon className="h-3 w-3" />
-                  )}
-                  {stat.change}
-                </span>
-                <span className="text-sm text-gray-600 dark:text-gray-400">
-                  {" "}from last month
-                </span>
-              </div>
+              {stat.icon}
             </div>
+            <div className="mt-4">
+                  <span
+                    className={`text-sm font-medium flex items-center gap-1 ${
+                      stat.changeType === "positive"
+                        ? "text-green-600"
+                        : "text-red-600"
+                    }`}
+                  >
+                    {stat.changeType === "positive" ? (
+                      <ArrowUpIcon className="h-3 w-3" />
+                    ) : (
+                      <ArrowDownIcon className="h-3 w-3" />
+                    )}
+                    {stat.change}
+                  </span>
+                  <span className="text-sm text-gray-600 dark:text-gray-400">
+                    {" "}from last month
+                  </span>
+            </div>
+          </div>
           ))
         )}
       </div>
@@ -377,36 +377,36 @@ const AdminDashboard = () => {
             ))
           ) : (
             <>
-              <button 
-                onClick={() => handleQuickAction('clinics')}
-                className="rounded-lg border border-stroke bg-white p-4 text-left hover:bg-gray-50 dark:border-dark-3 dark:bg-dark-2 dark:hover:bg-white/5 transition-colors cursor-pointer"
-              >
-                <BuildingOffice2Icon className="mb-2 h-6 w-6 text-blue-600" />
-                <h3 className="font-medium text-dark dark:text-white">View Clinics</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Manage registered clinics ({stats.totalClinics})
-                </p>
-              </button>
-              <button 
-                onClick={() => handleQuickAction('users')}
-                className="rounded-lg border border-stroke bg-white p-4 text-left hover:bg-gray-50 dark:border-dark-3 dark:bg-dark-2 dark:hover:bg-white/5 transition-colors cursor-pointer"
-              >
-                <UsersIcon className="mb-2 h-6 w-6 text-green-600" />
-                <h3 className="font-medium text-dark dark:text-white">Manage Users</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  View and edit user details ({stats.totalUsers})
-                </p>
-              </button>
-              <button 
-                onClick={() => handleQuickAction('pending')}
-                className="rounded-lg border border-stroke bg-white p-4 text-left hover:bg-gray-50 dark:border-dark-3 dark:bg-dark-2 dark:hover:bg-white/5 transition-colors cursor-pointer"
-              >
-                <ClockIcon className="mb-2 h-6 w-6 text-yellow-600" />
-                <h3 className="font-medium text-dark dark:text-white">Pending Items</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Review verification requests ({stats.pendingVerifications})
-                </p>
-              </button>
+          <button 
+            onClick={() => handleQuickAction('clinics')}
+            className="rounded-lg border border-stroke bg-white p-4 text-left hover:bg-gray-50 dark:border-dark-3 dark:bg-dark-2 dark:hover:bg-white/5 transition-colors cursor-pointer"
+          >
+            <BuildingOffice2Icon className="mb-2 h-6 w-6 text-blue-600" />
+            <h3 className="font-medium text-dark dark:text-white">View Clinics</h3>
+            <p className="text-sm text-gray-600 dark:text-gray-400">
+              Manage registered clinics ({stats.totalClinics})
+            </p>
+          </button>
+          <button 
+            onClick={() => handleQuickAction('users')}
+            className="rounded-lg border border-stroke bg-white p-4 text-left hover:bg-gray-50 dark:border-dark-3 dark:bg-dark-2 dark:hover:bg-white/5 transition-colors cursor-pointer"
+          >
+            <UsersIcon className="mb-2 h-6 w-6 text-green-600" />
+            <h3 className="font-medium text-dark dark:text-white">Manage Users</h3>
+            <p className="text-sm text-gray-600 dark:text-gray-400">
+              View and edit user details ({stats.totalUsers})
+            </p>
+          </button>
+          <button 
+            onClick={() => handleQuickAction('pending')}
+            className="rounded-lg border border-stroke bg-white p-4 text-left hover:bg-gray-50 dark:border-dark-3 dark:bg-dark-2 dark:hover:bg-white/5 transition-colors cursor-pointer"
+          >
+            <ClockIcon className="mb-2 h-6 w-6 text-yellow-600" />
+            <h3 className="font-medium text-dark dark:text-white">Pending Items</h3>
+            <p className="text-sm text-gray-600 dark:text-gray-400">
+              Review verification requests ({stats.pendingVerifications})
+            </p>
+          </button>
             </>
           )}
         </div>
@@ -425,26 +425,26 @@ const AdminDashboard = () => {
             ))
           ) : (
             <>
-              <div className="text-center p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                <BuildingOffice2Icon className="h-8 w-8 text-blue-600 mx-auto mb-2" />
-                <p className="text-sm text-gray-600 dark:text-gray-400">Active Clinics</p>
-                <p className="text-xl font-bold text-blue-600">{stats.totalClinics}</p>
-              </div>
-              <div className="text-center p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
-                <UsersIcon className="h-8 w-8 text-green-600 mx-auto mb-2" />
-                <p className="text-sm text-gray-600 dark:text-gray-400">Total Users</p>
-                <p className="text-xl font-bold text-green-600">{stats.totalUsers}</p>
-              </div>
-              <div className="text-center p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
-                <ClockIcon className="h-8 w-8 text-yellow-600 mx-auto mb-2" />
-                <p className="text-sm text-gray-600 dark:text-gray-400">Pending</p>
-                <p className="text-xl font-bold text-yellow-600">{stats.pendingVerifications}</p>
-              </div>
-              <div className="text-center p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
-                <CheckCircleIcon className="h-8 w-8 text-purple-600 mx-auto mb-2" />
-                <p className="text-sm text-gray-600 dark:text-gray-400">Verified</p>
-                <p className="text-xl font-bold text-purple-600">{stats.verifiedUsers}</p>
-              </div>
+          <div className="text-center p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+            <BuildingOffice2Icon className="h-8 w-8 text-blue-600 mx-auto mb-2" />
+            <p className="text-sm text-gray-600 dark:text-gray-400">Active Clinics</p>
+            <p className="text-xl font-bold text-blue-600">{stats.totalClinics}</p>
+          </div>
+          <div className="text-center p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
+            <UsersIcon className="h-8 w-8 text-green-600 mx-auto mb-2" />
+            <p className="text-sm text-gray-600 dark:text-gray-400">Total Users</p>
+            <p className="text-xl font-bold text-green-600">{stats.totalUsers}</p>
+          </div>
+          <div className="text-center p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
+            <ClockIcon className="h-8 w-8 text-yellow-600 mx-auto mb-2" />
+            <p className="text-sm text-gray-600 dark:text-gray-400">Pending</p>
+            <p className="text-xl font-bold text-yellow-600">{stats.pendingVerifications}</p>
+          </div>
+          <div className="text-center p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
+            <CheckCircleIcon className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+            <p className="text-sm text-gray-600 dark:text-gray-400">Verified</p>
+            <p className="text-xl font-bold text-purple-600">{stats.verifiedUsers}</p>
+          </div>
             </>
           )}
         </div>

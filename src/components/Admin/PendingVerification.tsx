@@ -142,15 +142,15 @@ const PendingVerification = () => {
         return;
       }
 
-              const response = await fetch(
+      const response = await fetch(
           getAdminApiUrl('PENDING_DOCUMENTS'),
-          {
-            headers: {
-              accept: "*/*",
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
+        {
+          headers: {
+            accept: "*/*",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
 
       if (response.ok) {
         const data = await response.json();
