@@ -10,6 +10,8 @@ import {
   XCircleIcon
 } from "@heroicons/react/24/outline";
 import { getAdminApiUrl } from "@/utils/api";
+import { Dialog, Transition } from "@headlessui/react";
+import { Fragment } from "react";
 
 interface User {
   id: string;
@@ -321,233 +323,299 @@ const RegisteredUsers = () => {
       </div>
 
       {/* View User Modal */}
-      {isViewModalOpen && selectedUser && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[9999]">
-          <div className="bg-white dark:bg-dark-2 rounded-lg p-6 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-bold text-dark dark:text-white">
-                User Details
-              </h2>
-              <button
-                onClick={() => {
-                  setIsViewModalOpen(false);
-                  updateHeaderZIndex(false);
-                }}
-                className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+      <Transition appear show={isViewModalOpen} as={Fragment}>
+        <Dialog as="div" className="relative z-[9999]" onClose={() => {
+          setIsViewModalOpen(false);
+          updateHeaderZIndex(false);
+        }} id="view-user-modal">
+          <Transition.Child
+            as={Fragment}
+            enter="ease-out duration-300"
+            enterFrom="opacity-0"
+            enterTo="opacity-100"
+            leave="ease-in duration-200"
+            leaveFrom="opacity-100"
+            leaveTo="opacity-0"
+          >
+            <div className="fixed inset-0 bg-black/50" style={{ zIndex: 9998 }} />
+          </Transition.Child>
+
+          <div className="fixed inset-0 overflow-y-auto" style={{ zIndex: 9999 }}>
+            <div className="flex min-h-full items-center justify-center p-4 text-center">
+              <Transition.Child
+                as={Fragment}
+                enter="ease-out duration-300"
+                enterFrom="opacity-0 scale-95"
+                enterTo="opacity-100 scale-100"
+                leave="ease-in duration-200"
+                leaveFrom="opacity-100 scale-100"
+                leaveTo="opacity-0 scale-95"
               >
-                <XCircleIcon className="h-6 w-6" />
-              </button>
-            </div>
-            
-            <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Name</label>
-                  <p className="mt-1 text-sm text-gray-900 dark:text-white">{selectedUser.name}</p>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Code</label>
-                  <p className="mt-1 text-sm text-gray-900 dark:text-white">{selectedUser.code}</p>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Email</label>
-                  <p className="mt-1 text-sm text-gray-900 dark:text-white">{selectedUser.email}</p>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Phone</label>
-                  <p className="mt-1 text-sm text-gray-900 dark:text-white">{selectedUser.phone}</p>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Gender</label>
-                  <p className="mt-1 text-sm text-gray-900 dark:text-white">{selectedUser.gender || "Not specified"}</p>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Status</label>
-                  <p className="mt-1 text-sm text-gray-900 dark:text-white">
-                    {selectedUser.isActive ? "Active" : "Inactive"}
-                  </p>
-                </div>
-              </div>
-              
-              {(() => {
-                const details = parseUserDetails(selectedUser.json);
-                return (
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Designation</label>
-                      <p className="mt-1 text-sm text-gray-900 dark:text-white">{details.designation}</p>
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Clinic Size</label>
-                      <p className="mt-1 text-sm text-gray-900 dark:text-white">{details.clinicSize}</p>
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Working Hours</label>
-                      <p className="mt-1 text-sm text-gray-900 dark:text-white">{details.workingHours}</p>
-                    </div>
-                    {details.bio && (
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Bio</label>
-                        <p className="mt-1 text-sm text-gray-900 dark:text-white">{details.bio}</p>
+                <Dialog.Panel className="w-full max-w-2xl transform overflow-hidden rounded-lg bg-white dark:bg-dark-2 p-6 text-left align-middle shadow-xl transition-all" style={{ zIndex: 10000 }}>
+                  {selectedUser && (
+                    <>
+                      <div className="flex justify-between items-center mb-4">
+                        <h2 className="text-xl font-bold text-dark dark:text-white">
+                          User Details
+                        </h2>
+                        <button
+                          onClick={() => {
+                            setIsViewModalOpen(false);
+                            updateHeaderZIndex(false);
+                          }}
+                          className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+                        >
+                          <XCircleIcon className="h-6 w-6" />
+                        </button>
                       </div>
-                    )}
-                  </div>
-                );
-              })()}
-            </div>
-            
-            <div className="mt-6 flex justify-end space-x-3">
-                             <button
-                 onClick={() => {
-                   setIsViewModalOpen(false);
-                   updateHeaderZIndex(false);
-                 }}
-                 className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 dark:bg-dark-3 dark:text-white dark:border-dark-3 dark:hover:bg-white/5"
-               >
-                 Close
-               </button>
+                      
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Name</label>
+                            <p className="mt-1 text-sm text-gray-900 dark:text-white">{selectedUser.name}</p>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Code</label>
+                            <p className="mt-1 text-sm text-gray-900 dark:text-white">{selectedUser.code}</p>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Email</label>
+                            <p className="mt-1 text-sm text-gray-900 dark:text-white">{selectedUser.email}</p>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Phone</label>
+                            <p className="mt-1 text-sm text-gray-900 dark:text-white">{selectedUser.phone}</p>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Gender</label>
+                            <p className="mt-1 text-sm text-gray-900 dark:text-white">{selectedUser.gender || "Not specified"}</p>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Status</label>
+                            <p className="mt-1 text-sm text-gray-900 dark:text-white">
+                              {selectedUser.isActive ? "Active" : "Inactive"}
+                            </p>
+                          </div>
+                        </div>
+                        
+                        {(() => {
+                          const details = parseUserDetails(selectedUser.json);
+                          return (
+                            <div className="grid grid-cols-2 gap-4">
+                              <div>
+                                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Designation</label>
+                                <p className="mt-1 text-sm text-gray-900 dark:text-white">{details.designation}</p>
+                              </div>
+                              <div>
+                                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Clinic Size</label>
+                                <p className="mt-1 text-sm text-gray-900 dark:text-white">{details.clinicSize}</p>
+                              </div>
+                              <div>
+                                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Working Hours</label>
+                                <p className="mt-1 text-sm text-gray-900 dark:text-white">{details.workingHours}</p>
+                              </div>
+                              {details.bio && (
+                                <div>
+                                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Bio</label>
+                                  <p className="mt-1 text-sm text-gray-900 dark:text-white">{details.bio}</p>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })()}
+                      </div>
+                      
+                      <div className="mt-6 flex justify-end space-x-3">
+                        <button
+                          onClick={() => {
+                            setIsViewModalOpen(false);
+                            updateHeaderZIndex(false);
+                          }}
+                          className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 dark:bg-dark-3 dark:text-white dark:border-dark-3 dark:hover:bg-white/5"
+                        >
+                          Close
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </Dialog.Panel>
+              </Transition.Child>
             </div>
           </div>
-        </div>
-      )}
+        </Dialog>
+      </Transition>
 
       {/* Edit User Modal */}
-      {isEditModalOpen && selectedUser && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[9999]">
-          <div className="bg-white dark:bg-dark-2 rounded-lg p-6 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-bold text-dark dark:text-white">
-                Edit User
-              </h2>
-                             <button
-                 onClick={() => {
-                   setIsEditModalOpen(false);
-                   updateHeaderZIndex(false);
-                 }}
-                 className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
-               >
-                 <XCircleIcon className="h-6 w-6" />
-               </button>
-            </div>
-            
-            <form className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Name</label>
-                  <input
-                    type="text"
-                    defaultValue={selectedUser.name}
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm dark:bg-dark-3 dark:border-dark-3 dark:text-white"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Email</label>
-                  <input
-                    type="email"
-                    defaultValue={selectedUser.email}
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm dark:bg-dark-3 dark:border-dark-3 dark:text-white"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Phone</label>
-                  <input
-                    type="tel"
-                    defaultValue={selectedUser.phone}
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm dark:bg-dark-3 dark:border-dark-3 dark:text-white"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Gender</label>
-                  <select
-                    defaultValue={selectedUser.gender || ""}
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm dark:bg-dark-3 dark:border-dark-3 dark:text-white"
-                  >
-                    <option value="">Select Gender</option>
-                    <option value="male">Male</option>
-                    <option value="female">Female</option>
-                    <option value="other">Other</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Status</label>
-                  <select
-                    defaultValue={selectedUser.isActive ? "active" : "inactive"}
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm dark:bg-dark-3 dark:border-dark-3 dark:text-white"
-                  >
-                    <option value="active">Active</option>
-                    <option value="inactive">Inactive</option>
-                  </select>
-                </div>
-              </div>
-              
-              {(() => {
-                const details = parseUserDetails(selectedUser.json);
-                return (
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Designation</label>
-                      <input
-                        type="text"
-                        defaultValue={details.designation}
-                        className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm dark:bg-dark-3 dark:border-dark-3 dark:text-white"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Clinic Size</label>
-                      <select
-                        defaultValue={details.clinicSize}
-                        className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm dark:bg-dark-3 dark:border-dark-3 dark:text-white"
-                      >
-                        <option value="1 to 3 members">1 to 3 members</option>
-                        <option value="4 to 10 members">4 to 10 members</option>
-                        <option value="11+ members">11+ members</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Working Hours</label>
-                      <input
-                        type="text"
-                        defaultValue={details.workingHours}
-                        className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm dark:bg-dark-3 dark:border-dark-3 dark:text-white"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Bio</label>
-                      <textarea
-                        defaultValue={details.bio || ""}
-                        rows={3}
-                        className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm dark:bg-dark-3 dark:border-dark-3 dark:text-white"
-                      />
-                    </div>
-                  </div>
-                );
-              })()}
-            </form>
-            
-            <div className="mt-6 flex justify-end space-x-3">
-                             <button
-                 onClick={() => {
-                   setIsEditModalOpen(false);
-                   updateHeaderZIndex(false);
-                 }}
-                 className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 dark:bg-dark-3 dark:text-white dark:border-dark-3 dark:hover:bg-white/5"
-               >
-                 Cancel
-               </button>
-              <button
-                                 onClick={() => {
-                   // Implement save logic here
-                   setIsEditModalOpen(false);
-                   updateHeaderZIndex(false);
-                 }}
-                className="px-4 py-2 bg-primary text-white rounded-md text-sm font-medium hover:bg-primary/90"
+      <Transition appear show={isEditModalOpen} as={Fragment}>
+        <Dialog as="div" className="relative z-[9999]" onClose={() => {
+          setIsEditModalOpen(false);
+          updateHeaderZIndex(false);
+        }} id="edit-user-modal">
+          <Transition.Child
+            as={Fragment}
+            enter="ease-out duration-300"
+            enterFrom="opacity-0"
+            enterTo="opacity-100"
+            leave="ease-in duration-200"
+            leaveFrom="opacity-100"
+            leaveTo="opacity-0"
+          >
+            <div className="fixed inset-0 bg-black/50" style={{ zIndex: 9998 }} />
+          </Transition.Child>
+
+          <div className="fixed inset-0 overflow-y-auto" style={{ zIndex: 9999 }}>
+            <div className="flex min-h-full items-center justify-center p-4 text-center">
+              <Transition.Child
+                as={Fragment}
+                enter="ease-out duration-300"
+                enterFrom="opacity-0 scale-95"
+                enterTo="opacity-100 scale-100"
+                leave="ease-in duration-200"
+                leaveFrom="opacity-100 scale-100"
+                leaveTo="opacity-0 scale-95"
               >
-                Save Changes
-              </button>
+                <Dialog.Panel className="w-full max-w-2xl transform overflow-hidden rounded-lg bg-white dark:bg-dark-2 p-6 text-left align-middle shadow-xl transition-all" style={{ zIndex: 10000 }}>
+                  {selectedUser && (
+                    <>
+                      <div className="flex justify-between items-center mb-4">
+                        <h2 className="text-xl font-bold text-dark dark:text-white">
+                          Edit User
+                        </h2>
+                        <button
+                          onClick={() => {
+                            setIsEditModalOpen(false);
+                            updateHeaderZIndex(false);
+                          }}
+                          className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+                        >
+                          <XCircleIcon className="h-6 w-6" />
+                        </button>
+                      </div>
+                      
+                      <form className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Name</label>
+                            <input
+                              type="text"
+                              defaultValue={selectedUser.name}
+                              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
+                            <input
+                              type="email"
+                              defaultValue={selectedUser.email}
+                              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Phone</label>
+                            <input
+                              type="tel"
+                              defaultValue={selectedUser.phone}
+                              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Gender</label>
+                            <select
+                              defaultValue={selectedUser.gender || ""}
+                              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
+                            >
+                              <option value="">Select Gender</option>
+                              <option value="male">Male</option>
+                              <option value="female">Female</option>
+                              <option value="other">Other</option>
+                            </select>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Status</label>
+                            <select
+                              defaultValue={selectedUser.isActive ? "active" : "inactive"}
+                              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
+                            >
+                              <option value="active">Active</option>
+                              <option value="inactive">Inactive</option>
+                            </select>
+                          </div>
+                        </div>
+                        
+                        {(() => {
+                          const details = parseUserDetails(selectedUser.json);
+                          return (
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                              <div>
+                                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Designation</label>
+                                <input
+                                  type="text"
+                                  defaultValue={details.designation}
+                                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
+                                />
+                              </div>
+                              <div>
+                                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Clinic Size</label>
+                                <select
+                                  defaultValue={details.clinicSize}
+                                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
+                                >
+                                  <option value="1 to 3 members">1 to 3 members</option>
+                                  <option value="4 to 10 members">4 to 10 members</option>
+                                  <option value="11+ members">11+ members</option>
+                                </select>
+                              </div>
+                              <div>
+                                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Working Hours</label>
+                                <input
+                                  type="text"
+                                  defaultValue={details.workingHours}
+                                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
+                                />
+                              </div>
+                              <div>
+                                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Bio</label>
+                                <textarea
+                                  defaultValue={details.bio || ""}
+                                  rows={3}
+                                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
+                                />
+                              </div>
+                            </div>
+                          );
+                        })()}
+                      </form>
+                      
+                      <div className="mt-6 flex justify-end space-x-3">
+                        <button
+                          onClick={() => {
+                            setIsEditModalOpen(false);
+                            updateHeaderZIndex(false);
+                          }}
+                          className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 dark:bg-dark-3 dark:text-white dark:border-dark-3 dark:hover:bg-white/5"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          onClick={() => {
+                            // Implement save logic here
+                            setIsEditModalOpen(false);
+                            updateHeaderZIndex(false);
+                          }}
+                          className="px-4 py-2 bg-primary text-white rounded-md text-sm font-medium hover:bg-primary/90"
+                        >
+                          Save Changes
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </Dialog.Panel>
+              </Transition.Child>
             </div>
           </div>
-        </div>
-      )}
+        </Dialog>
+      </Transition>
     </div>
   );
 };

@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { Dialog, Transition } from "@headlessui/react";
+import { Fragment } from "react";
 import { 
   MagnifyingGlassIcon, 
   FunnelIcon,
@@ -11,7 +13,8 @@ import {
   CalendarIcon,
   MapPinIcon,
   EyeIcon,
-  PencilIcon
+  PencilIcon,
+  XCircleIcon
 } from "@heroicons/react/24/outline";
 import { getAdminApiUrl } from "@/utils/api";
 
@@ -44,6 +47,28 @@ const RegisteredClinics = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedClinic, setSelectedClinic] = useState<Clinic | null>(null);
   const [isViewModalOpen, setIsViewModalOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+
+  // Function to update header z-index when modals open/close
+  const updateHeaderZIndex = (isOpen: boolean) => {
+    const header = document.querySelector('header');
+    if (header) {
+      if (isOpen) {
+        header.classList.remove('z-[9999]');
+        header.classList.add('z-10');
+      } else {
+        header.classList.remove('z-10');
+        header.classList.add('z-[9999]');
+      }
+    }
+  };
+
+  // Cleanup effect to restore header z-index when component unmounts
+  useEffect(() => {
+    return () => {
+      updateHeaderZIndex(false);
+    };
+  }, []);
 
   // Fetch clinics from API
   const fetchClinics = async () => {
@@ -107,6 +132,13 @@ const RegisteredClinics = () => {
   const handleViewClinic = (clinic: Clinic) => {
     setSelectedClinic(clinic);
     setIsViewModalOpen(true);
+    updateHeaderZIndex(true);
+  };
+
+  const handleEditClinic = (clinic: Clinic) => {
+    setSelectedClinic(clinic);
+    setIsEditModalOpen(true);
+    updateHeaderZIndex(true);
   };
 
   const formatDate = (dateString: string) => {
@@ -271,6 +303,7 @@ const RegisteredClinics = () => {
                         <EyeIcon className="h-4 w-4" />
                       </button>
                       <button
+                        onClick={() => handleEditClinic(clinic)}
                         className="p-2 text-gray-600 hover:text-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md transition-colors"
                         title="Edit Clinic"
                       >
@@ -298,126 +331,359 @@ const RegisteredClinics = () => {
       </div>
 
       {/* View Clinic Modal */}
-      {isViewModalOpen && selectedClinic && (
-        <div className="fixed inset-0 z-[9999] bg-black bg-opacity-50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
-              <h2 className="text-xl font-semibold text-dark dark:text-white">
-                Clinic Details
-              </h2>
-              <button
-                onClick={() => setIsViewModalOpen(false)}
-                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
-              >
-                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
-            
-            <div className="p-6 space-y-6">
-              {/* Basic Info */}
-              <div>
-                <h3 className="text-lg font-medium text-dark dark:text-white mb-4">Basic Information</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                      Clinic Name
-                    </label>
-                    <p className="text-sm text-gray-900 dark:text-white">{selectedClinic.name}</p>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                      Clinic Code
-                    </label>
-                    <p className="text-sm text-gray-900 dark:text-white">{selectedClinic.code}</p>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                      Phone Number
-                    </label>
-                    <p className="text-sm text-gray-900 dark:text-white">{selectedClinic.phone}</p>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                      Email Address
-                    </label>
-                    <p className="text-sm text-gray-900 dark:text-white">{selectedClinic.email}</p>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                      Registration Date
-                    </label>
-                    <p className="text-sm text-gray-900 dark:text-white">{formatDate(selectedClinic.createdAt)}</p>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                      Total Branches
-                    </label>
-                    <p className="text-sm text-gray-900 dark:text-white">{getTotalBranches(selectedClinic)}</p>
-                  </div>
-                </div>
-              </div>
+      <Transition appear show={isViewModalOpen} as={Fragment}>
+        <Dialog as="div" className="relative z-[9999]" onClose={() => {
+          setIsViewModalOpen(false);
+          updateHeaderZIndex(false);
+        }} id="view-clinic-modal">
+          <Transition.Child
+            as={Fragment}
+            enter="ease-out duration-300"
+            enterFrom="opacity-0"
+            enterTo="opacity-100"
+            leave="ease-in duration-200"
+            leaveFrom="opacity-100"
+            leaveTo="opacity-0"
+          >
+            <div className="fixed inset-0 bg-black/50" style={{ zIndex: 9998 }} />
+          </Transition.Child>
 
-              {/* Branches */}
-              <div>
-                <h3 className="text-lg font-medium text-dark dark:text-white mb-4">Branch Information</h3>
-                {selectedClinic.branches.length > 0 ? (
-                  <div className="space-y-3">
-                    {selectedClinic.branches.map((branch, index) => (
-                      <div key={branch.id} className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
-                        <div className="flex items-center justify-between mb-2">
-                          <h4 className="font-medium text-dark dark:text-white">
-                            Branch {index + 1}
-                          </h4>
-                          <span className="text-xs text-gray-500 dark:text-gray-400">
-                            ID: {branch.id.slice(0, 8)}...
-                          </span>
+          <div className="fixed inset-0 overflow-y-auto" style={{ zIndex: 9999 }}>
+            <div className="flex min-h-full items-center justify-center p-4 text-center">
+              <Transition.Child
+                as={Fragment}
+                enter="ease-out duration-300"
+                enterFrom="opacity-0 scale-95"
+                enterTo="opacity-100 scale-100"
+                leave="ease-in duration-200"
+                leaveFrom="opacity-100 scale-100"
+                leaveTo="opacity-0 scale-95"
+              >
+                <Dialog.Panel className="w-full max-w-2xl transform overflow-hidden rounded-lg bg-white dark:bg-gray-800 p-6 text-left align-middle shadow-xl transition-all" style={{ zIndex: 10000 }}>
+                  {selectedClinic && (
+                    <>
+                      <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
+                        <h2 className="text-xl font-semibold text-dark dark:text-white">
+                          Clinic Details
+                        </h2>
+                        <button
+                          onClick={() => {
+                            setIsViewModalOpen(false);
+                            updateHeaderZIndex(false);
+                          }}
+                          className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                        >
+                          <XCircleIcon className="h-6 w-6" />
+                        </button>
+                      </div>
+                      
+                      <div className="p-6 space-y-6">
+                        {/* Basic Info */}
+                        <div>
+                          <h3 className="text-lg font-medium text-dark dark:text-white mb-4">Basic Information</h3>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                Clinic Name
+                              </label>
+                              <p className="text-sm text-gray-900 dark:text-white">{selectedClinic.name}</p>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                Clinic Code
+                              </label>
+                              <p className="text-sm text-gray-900 dark:text-white">{selectedClinic.code}</p>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                Phone Number
+                              </label>
+                              <p className="text-sm text-gray-900 dark:text-white">{selectedClinic.phone}</p>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                Email Address
+                              </label>
+                              <p className="text-sm text-gray-900 dark:text-white">{selectedClinic.email}</p>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                Registration Date
+                              </label>
+                              <p className="text-sm text-gray-900 dark:text-white">{formatDate(selectedClinic.createdAt)}</p>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                Total Branches
+                              </label>
+                              <p className="text-sm text-gray-900 dark:text-white">{getTotalBranches(selectedClinic)}</p>
+                            </div>
+                          </div>
                         </div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-                          <div>
-                            <span className="text-gray-500 dark:text-gray-400">Name:</span>
-                            <span className="ml-2 text-gray-900 dark:text-white">
-                              {branch.name || 'Not specified'}
-                            </span>
-                          </div>
-                          <div>
-                            <span className="text-gray-500 dark:text-gray-400">Phone:</span>
-                            <span className="ml-2 text-gray-900 dark:text-white">{branch.phone}</span>
-                          </div>
-                          <div>
-                            <span className="text-gray-500 dark:text-gray-400">Email:</span>
-                            <span className="ml-2 text-gray-900 dark:text-white">{branch.email}</span>
-                          </div>
-                          <div>
-                            <span className="text-gray-500 dark:text-gray-400">Address:</span>
-                            <span className="ml-2 text-gray-900 dark:text-white">
-                              {branch.address || 'Not specified'}
-                            </span>
-                          </div>
+
+                        {/* Branches */}
+                        <div>
+                          <h3 className="text-lg font-medium text-dark dark:text-white mb-4">Branch Information</h3>
+                          {selectedClinic.branches.length > 0 ? (
+                            <div className="space-y-3">
+                              {selectedClinic.branches.map((branch, index) => (
+                                <div key={branch.id} className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+                                  <div className="flex items-center justify-between mb-2">
+                                    <h4 className="font-medium text-dark dark:text-white">
+                                      Branch {index + 1}
+                                    </h4>
+                                    <span className="text-xs text-gray-500 dark:text-gray-400">
+                                      ID: {branch.id.slice(0, 8)}...
+                                    </span>
+                                  </div>
+                                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                                    <div>
+                                      <span className="text-gray-500 dark:text-gray-400">Name:</span>
+                                      <span className="ml-2 text-gray-900 dark:text-white">
+                                        {branch.name || 'Not specified'}
+                                      </span>
+                                    </div>
+                                    <div>
+                                      <span className="text-gray-500 dark:text-gray-400">Phone:</span>
+                                      <span className="ml-2 text-gray-900 dark:text-white">{branch.phone}</span>
+                                    </div>
+                                    <div>
+                                      <span className="text-gray-500 dark:text-gray-400">Email:</span>
+                                      <span className="ml-2 text-sm text-gray-900 dark:text-white">{branch.email}</span>
+                                    </div>
+                                    <div>
+                                      <span className="text-gray-500 dark:text-gray-400">Address:</span>
+                                      <span className="ml-2 text-gray-900 dark:text-white">
+                                        {branch.address || 'Not specified'}
+                                      </span>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          ) : (
+                            <p className="text-gray-500 dark:text-gray-400 text-center py-4">
+                              No branches registered for this clinic
+                            </p>
+                          )}
                         </div>
                       </div>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-gray-500 dark:text-gray-400 text-center py-4">
-                    No branches registered for this clinic
-                  </p>
-                )}
-              </div>
-            </div>
-            
-            <div className="flex justify-end p-6 border-t border-gray-200 dark:border-gray-700">
-              <button
-                onClick={() => setIsViewModalOpen(false)}
-                className="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition-colors"
-              >
-                Close
-              </button>
+                      
+                      <div className="flex justify-end p-6 border-t border-gray-200 dark:border-gray-700">
+                        <button
+                          onClick={() => {
+                            setIsViewModalOpen(false);
+                            updateHeaderZIndex(false);
+                          }}
+                          className="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition-colors"
+                        >
+                          Close
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </Dialog.Panel>
+              </Transition.Child>
             </div>
           </div>
-        </div>
-      )}
+        </Dialog>
+      </Transition>
+
+      {/* Edit Clinic Modal */}
+      <Transition appear show={isEditModalOpen} as={Fragment}>
+        <Dialog as="div" className="relative z-[9999]" onClose={() => {
+          setIsEditModalOpen(false);
+          updateHeaderZIndex(false);
+        }} id="edit-clinic-modal">
+          <Transition.Child
+            as={Fragment}
+            enter="ease-out duration-300"
+            enterFrom="opacity-0"
+            enterTo="opacity-100"
+            leave="ease-in duration-200"
+            leaveFrom="opacity-100"
+            leaveTo="opacity-0"
+          >
+            <div className="fixed inset-0 bg-black/50" style={{ zIndex: 9998 }} />
+          </Transition.Child>
+
+          <div className="fixed inset-0 overflow-y-auto" style={{ zIndex: 9999 }}>
+            <div className="flex min-h-full items-center justify-center p-4 text-center">
+              <Transition.Child
+                as={Fragment}
+                enter="ease-out duration-300"
+                enterFrom="opacity-0 scale-95"
+                enterTo="opacity-100 scale-100"
+                leave="ease-in duration-200"
+                leaveFrom="opacity-100 scale-100"
+                leaveTo="opacity-0 scale-95"
+              >
+                <Dialog.Panel className="w-full max-w-4xl transform overflow-hidden rounded-lg bg-white dark:bg-gray-800 p-6 text-left align-middle shadow-xl transition-all" style={{ zIndex: 10000 }}>
+                  {selectedClinic && (
+                    <>
+                      <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
+                        <h2 className="text-xl font-semibold text-dark dark:text-white">
+                          Edit Clinic
+                        </h2>
+                        <button
+                          onClick={() => {
+                            setIsEditModalOpen(false);
+                            updateHeaderZIndex(false);
+                          }}
+                          className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                        >
+                          <XCircleIcon className="h-6 w-6" />
+                        </button>
+                      </div>
+                      
+                      <form className="p-6 space-y-6">
+                        {/* Basic Clinic Information */}
+                        <div>
+                          <h3 className="text-lg font-medium text-dark dark:text-white mb-4">Basic Information</h3>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                Clinic Name
+                              </label>
+                              <input
+                                type="text"
+                                defaultValue={selectedClinic.name}
+                                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                Clinic Code
+                              </label>
+                              <input
+                                type="text"
+                                defaultValue={selectedClinic.code}
+                                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                Phone Number
+                              </label>
+                              <input
+                                type="tel"
+                                defaultValue={selectedClinic.phone}
+                                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                Email Address
+                              </label>
+                              <input
+                                type="email"
+                                defaultValue={selectedClinic.email}
+                                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
+                              />
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Branch Information */}
+                        <div>
+                          <h3 className="text-lg font-medium text-dark dark:text-white mb-4">Branch Information</h3>
+                          {selectedClinic.branches.length > 0 ? (
+                            <div className="space-y-4">
+                              {selectedClinic.branches.map((branch, index) => (
+                                <div key={branch.id} className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+                                  <div className="flex items-center justify-between mb-3">
+                                    <h4 className="font-medium text-dark dark:text-white">
+                                      Branch {index + 1}
+                                    </h4>
+                                    <span className="text-xs text-gray-500 dark:text-gray-400">
+                                      ID: {branch.id.slice(0, 8)}...
+                                    </span>
+                                  </div>
+                                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                        Branch Name
+                                      </label>
+                                      <input
+                                        type="text"
+                                        defaultValue={branch.name || ''}
+                                        placeholder="Branch name"
+                                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
+                                      />
+                                    </div>
+                                    <div>
+                                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                        Phone
+                                      </label>
+                                      <input
+                                        type="tel"
+                                        defaultValue={branch.phone}
+                                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
+                                      />
+                                    </div>
+                                    <div>
+                                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                        Email
+                                      </label>
+                                      <input
+                                        type="email"
+                                        defaultValue={branch.email}
+                                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
+                                      />
+                                    </div>
+                                    <div>
+                                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                        Address
+                                      </label>
+                                      <input
+                                        type="text"
+                                        defaultValue={branch.address || ''}
+                                        placeholder="Branch address"
+                                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
+                                      />
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          ) : (
+                            <p className="text-gray-500 dark:text-gray-400 text-center py-4">
+                              No branches registered for this clinic
+                            </p>
+                          )}
+                        </div>
+                      </form>
+                      
+                      <div className="flex justify-end space-x-3 p-6 border-t border-gray-200 dark:border-gray-700">
+                        <button
+                          onClick={() => {
+                            setIsEditModalOpen(false);
+                            updateHeaderZIndex(false);
+                          }}
+                          className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          onClick={() => {
+                            // TODO: Implement save logic here
+                            console.log('Saving clinic changes...');
+                            setIsEditModalOpen(false);
+                            updateHeaderZIndex(false);
+                          }}
+                          className="px-4 py-2 bg-primary text-white rounded-md text-sm font-medium hover:bg-primary/90 transition-colors"
+                        >
+                          Save Changes
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </Dialog.Panel>
+              </Transition.Child>
+            </div>
+          </div>
+        </Dialog>
+      </Transition>
     </div>
   );
 };
