@@ -354,95 +354,95 @@ const RegisteredUsers = () => {
                 <Dialog.Panel className="w-full max-w-2xl transform overflow-hidden rounded-lg bg-white dark:bg-dark-2 p-6 text-left align-middle shadow-xl transition-all" style={{ zIndex: 10000 }}>
                   {selectedUser && (
                     <>
-                      <div className="flex justify-between items-center mb-4">
-                        <h2 className="text-xl font-bold text-dark dark:text-white">
-                          User Details
-                        </h2>
-                        <button
-                          onClick={() => {
-                            setIsViewModalOpen(false);
-                            updateHeaderZIndex(false);
-                          }}
-                          className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
-                        >
-                          <XCircleIcon className="h-6 w-6" />
-                        </button>
+            <div className="flex justify-between items-center mb-4">
+              <h2 className="text-xl font-bold text-dark dark:text-white">
+                User Details
+              </h2>
+              <button
+                onClick={() => {
+                  setIsViewModalOpen(false);
+                  updateHeaderZIndex(false);
+                }}
+                className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+              >
+                <XCircleIcon className="h-6 w-6" />
+              </button>
+            </div>
+            
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Name</label>
+                  <p className="mt-1 text-sm text-gray-900 dark:text-white">{selectedUser.name}</p>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Code</label>
+                  <p className="mt-1 text-sm text-gray-900 dark:text-white">{selectedUser.code}</p>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Email</label>
+                  <p className="mt-1 text-sm text-gray-900 dark:text-white">{selectedUser.email}</p>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Phone</label>
+                  <p className="mt-1 text-sm text-gray-900 dark:text-white">{selectedUser.phone}</p>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Gender</label>
+                  <p className="mt-1 text-sm text-gray-900 dark:text-white">{selectedUser.gender || "Not specified"}</p>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Status</label>
+                  <p className="mt-1 text-sm text-gray-900 dark:text-white">
+                    {selectedUser.isActive ? "Active" : "Inactive"}
+                  </p>
+                </div>
+              </div>
+              
+              {(() => {
+                const details = parseUserDetails(selectedUser.json);
+                return (
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Designation</label>
+                      <p className="mt-1 text-sm text-gray-900 dark:text-white">{details.designation}</p>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Clinic Size</label>
+                      <p className="mt-1 text-sm text-gray-900 dark:text-white">{details.clinicSize}</p>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Working Hours</label>
+                      <p className="mt-1 text-sm text-gray-900 dark:text-white">{details.workingHours}</p>
+                    </div>
+                    {details.bio && (
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Bio</label>
+                        <p className="mt-1 text-sm text-gray-900 dark:text-white">{details.bio}</p>
                       </div>
-                      
-                      <div className="space-y-4">
-                        <div className="grid grid-cols-2 gap-4">
-                          <div>
-                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Name</label>
-                            <p className="mt-1 text-sm text-gray-900 dark:text-white">{selectedUser.name}</p>
-                          </div>
-                          <div>
-                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Code</label>
-                            <p className="mt-1 text-sm text-gray-900 dark:text-white">{selectedUser.code}</p>
-                          </div>
-                          <div>
-                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Email</label>
-                            <p className="mt-1 text-sm text-gray-900 dark:text-white">{selectedUser.email}</p>
-                          </div>
-                          <div>
-                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Phone</label>
-                            <p className="mt-1 text-sm text-gray-900 dark:text-white">{selectedUser.phone}</p>
-                          </div>
-                          <div>
-                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Gender</label>
-                            <p className="mt-1 text-sm text-gray-900 dark:text-white">{selectedUser.gender || "Not specified"}</p>
-                          </div>
-                          <div>
-                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Status</label>
-                            <p className="mt-1 text-sm text-gray-900 dark:text-white">
-                              {selectedUser.isActive ? "Active" : "Inactive"}
-                            </p>
-                          </div>
-                        </div>
-                        
-                        {(() => {
-                          const details = parseUserDetails(selectedUser.json);
-                          return (
-                            <div className="grid grid-cols-2 gap-4">
-                              <div>
-                                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Designation</label>
-                                <p className="mt-1 text-sm text-gray-900 dark:text-white">{details.designation}</p>
-                              </div>
-                              <div>
-                                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Clinic Size</label>
-                                <p className="mt-1 text-sm text-gray-900 dark:text-white">{details.clinicSize}</p>
-                              </div>
-                              <div>
-                                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Working Hours</label>
-                                <p className="mt-1 text-sm text-gray-900 dark:text-white">{details.workingHours}</p>
-                              </div>
-                              {details.bio && (
-                                <div>
-                                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Bio</label>
-                                  <p className="mt-1 text-sm text-gray-900 dark:text-white">{details.bio}</p>
-                                </div>
-                              )}
-                            </div>
-                          );
-                        })()}
-                      </div>
-                      
-                      <div className="mt-6 flex justify-end space-x-3">
-                        <button
-                          onClick={() => {
-                            setIsViewModalOpen(false);
-                            updateHeaderZIndex(false);
-                          }}
-                          className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 dark:bg-dark-3 dark:text-white dark:border-dark-3 dark:hover:bg-white/5"
-                        >
-                          Close
-                        </button>
-                      </div>
+                    )}
+                  </div>
+                );
+              })()}
+            </div>
+            
+            <div className="mt-6 flex justify-end space-x-3">
+                             <button
+                 onClick={() => {
+                   setIsViewModalOpen(false);
+                   updateHeaderZIndex(false);
+                 }}
+                 className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 dark:bg-dark-3 dark:text-white dark:border-dark-3 dark:hover:bg-white/5"
+               >
+                 Close
+               </button>
+            </div>
                     </>
                   )}
                 </Dialog.Panel>
               </Transition.Child>
-            </div>
           </div>
+        </div>
         </Dialog>
       </Transition>
 
@@ -478,142 +478,142 @@ const RegisteredUsers = () => {
                 <Dialog.Panel className="w-full max-w-2xl transform overflow-hidden rounded-lg bg-white dark:bg-dark-2 p-6 text-left align-middle shadow-xl transition-all" style={{ zIndex: 10000 }}>
                   {selectedUser && (
                     <>
-                      <div className="flex justify-between items-center mb-4">
-                        <h2 className="text-xl font-bold text-dark dark:text-white">
-                          Edit User
-                        </h2>
-                        <button
-                          onClick={() => {
-                            setIsEditModalOpen(false);
-                            updateHeaderZIndex(false);
-                          }}
-                          className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
-                        >
-                          <XCircleIcon className="h-6 w-6" />
-                        </button>
-                      </div>
-                      
-                      <form className="space-y-4">
+            <div className="flex justify-between items-center mb-4">
+              <h2 className="text-xl font-bold text-dark dark:text-white">
+                Edit User
+              </h2>
+                             <button
+                 onClick={() => {
+                   setIsEditModalOpen(false);
+                   updateHeaderZIndex(false);
+                 }}
+                 className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+               >
+                 <XCircleIcon className="h-6 w-6" />
+               </button>
+            </div>
+            
+            <form className="space-y-4">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                          <div>
+                <div>
                             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Name</label>
-                            <input
-                              type="text"
-                              defaultValue={selectedUser.name}
+                  <input
+                    type="text"
+                    defaultValue={selectedUser.name}
                               className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
-                            />
-                          </div>
-                          <div>
+                  />
+                </div>
+                <div>
                             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
-                            <input
-                              type="email"
-                              defaultValue={selectedUser.email}
+                  <input
+                    type="email"
+                    defaultValue={selectedUser.email}
                               className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
-                            />
-                          </div>
-                          <div>
+                  />
+                </div>
+                <div>
                             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Phone</label>
-                            <input
-                              type="tel"
-                              defaultValue={selectedUser.phone}
+                  <input
+                    type="tel"
+                    defaultValue={selectedUser.phone}
                               className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
-                            />
-                          </div>
-                          <div>
+                  />
+                </div>
+                <div>
                             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Gender</label>
-                            <select
-                              defaultValue={selectedUser.gender || ""}
+                  <select
+                    defaultValue={selectedUser.gender || ""}
                               className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
-                            >
-                              <option value="">Select Gender</option>
-                              <option value="male">Male</option>
-                              <option value="female">Female</option>
-                              <option value="other">Other</option>
-                            </select>
-                          </div>
-                          <div>
+                  >
+                    <option value="">Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div>
                             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Status</label>
-                            <select
-                              defaultValue={selectedUser.isActive ? "active" : "inactive"}
+                  <select
+                    defaultValue={selectedUser.isActive ? "active" : "inactive"}
                               className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
-                            >
-                              <option value="active">Active</option>
-                              <option value="inactive">Inactive</option>
-                            </select>
-                          </div>
-                        </div>
-                        
-                        {(() => {
-                          const details = parseUserDetails(selectedUser.json);
-                          return (
+                  >
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                  </select>
+                </div>
+              </div>
+              
+              {(() => {
+                const details = parseUserDetails(selectedUser.json);
+                return (
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                              <div>
+                    <div>
                                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Designation</label>
-                                <input
-                                  type="text"
-                                  defaultValue={details.designation}
+                      <input
+                        type="text"
+                        defaultValue={details.designation}
                                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
-                                />
-                              </div>
-                              <div>
+                      />
+                    </div>
+                    <div>
                                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Clinic Size</label>
-                                <select
-                                  defaultValue={details.clinicSize}
+                      <select
+                        defaultValue={details.clinicSize}
                                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
-                                >
-                                  <option value="1 to 3 members">1 to 3 members</option>
-                                  <option value="4 to 10 members">4 to 10 members</option>
-                                  <option value="11+ members">11+ members</option>
-                                </select>
-                              </div>
-                              <div>
+                      >
+                        <option value="1 to 3 members">1 to 3 members</option>
+                        <option value="4 to 10 members">4 to 10 members</option>
+                        <option value="11+ members">11+ members</option>
+                      </select>
+                    </div>
+                    <div>
                                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Working Hours</label>
-                                <input
-                                  type="text"
-                                  defaultValue={details.workingHours}
+                      <input
+                        type="text"
+                        defaultValue={details.workingHours}
                                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
-                                />
-                              </div>
-                              <div>
+                      />
+                    </div>
+                    <div>
                                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Bio</label>
-                                <textarea
-                                  defaultValue={details.bio || ""}
-                                  rows={3}
+                      <textarea
+                        defaultValue={details.bio || ""}
+                        rows={3}
                                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
-                                />
-                              </div>
-                            </div>
-                          );
-                        })()}
-                      </form>
-                      
-                      <div className="mt-6 flex justify-end space-x-3">
-                        <button
-                          onClick={() => {
-                            setIsEditModalOpen(false);
-                            updateHeaderZIndex(false);
-                          }}
-                          className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 dark:bg-dark-3 dark:text-white dark:border-dark-3 dark:hover:bg-white/5"
-                        >
-                          Cancel
-                        </button>
-                        <button
-                          onClick={() => {
-                            // Implement save logic here
-                            setIsEditModalOpen(false);
-                            updateHeaderZIndex(false);
-                          }}
-                          className="px-4 py-2 bg-primary text-white rounded-md text-sm font-medium hover:bg-primary/90"
-                        >
-                          Save Changes
-                        </button>
-                      </div>
+                      />
+                    </div>
+                  </div>
+                );
+              })()}
+            </form>
+            
+            <div className="mt-6 flex justify-end space-x-3">
+                             <button
+                 onClick={() => {
+                   setIsEditModalOpen(false);
+                   updateHeaderZIndex(false);
+                 }}
+                 className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 dark:bg-dark-3 dark:text-white dark:border-dark-3 dark:hover:bg-white/5"
+               >
+                 Cancel
+               </button>
+              <button
+                                 onClick={() => {
+                   // Implement save logic here
+                   setIsEditModalOpen(false);
+                   updateHeaderZIndex(false);
+                 }}
+                className="px-4 py-2 bg-primary text-white rounded-md text-sm font-medium hover:bg-primary/90"
+              >
+                Save Changes
+              </button>
+            </div>
                     </>
                   )}
                 </Dialog.Panel>
               </Transition.Child>
-            </div>
           </div>
+        </div>
         </Dialog>
       </Transition>
     </div>

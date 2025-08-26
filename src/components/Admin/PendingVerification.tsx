@@ -610,16 +610,80 @@ const PendingVerification = () => {
                     
                     {doc?.documentUrl && (
                       <div className="mb-4">
-                        <img 
-                          src={doc.documentUrl} 
-                          alt={doc.documentName}
-                          className="max-w-full h-auto max-h-64 rounded border"
-                          onError={(e) => {
-                            const target = e.target as HTMLImageElement;
-                            target.style.display = 'none';
-                            target.nextElementSibling?.classList.remove('hidden');
-                          }}
-                        />
+                        {/* Check if document is an image or PDF */}
+                        {doc.documentUrl.toLowerCase().match(/\.(jpg|jpeg|png|gif|webp)$/) ? (
+                          // Image preview
+                          <img 
+                            src={doc.documentUrl} 
+                            alt={doc.documentName}
+                            className="max-w-full h-auto max-h-64 rounded border"
+                            onError={(e) => {
+                              const target = e.target as HTMLImageElement;
+                              target.style.display = 'none';
+                              target.nextElementSibling?.classList.remove('hidden');
+                            }}
+                          />
+                        ) : doc.documentUrl.toLowerCase().match(/\.pdf$/) ? (
+                          // PDF preview
+                          <div className="border border-gray-200 dark:border-dark-3 rounded-lg p-4 bg-gray-50 dark:bg-dark-3">
+                            <div className="flex items-center space-x-2 mb-3">
+                              <DocumentTextIcon className="h-6 w-6 text-red-500" />
+                              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                                PDF Document: {doc.documentName}
+                              </span>
+                            </div>
+                            <div className="flex space-x-3">
+                              <a 
+                                href={doc.documentUrl} 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="px-4 py-2 bg-blue-600 text-white rounded-md text-sm font-medium hover:bg-blue-700 transition-colors flex items-center space-x-2"
+                              >
+                                <DocumentTextIcon className="h-4 w-4" />
+                                <span>View PDF</span>
+                              </a>
+                              <a 
+                                href={doc.documentUrl} 
+                                download={doc.documentName}
+                                className="px-4 py-2 bg-gray-600 text-white rounded-md text-sm font-medium hover:bg-gray-700 transition-colors flex items-center space-x-2"
+                              >
+                                <DocumentTextIcon className="h-4 w-4" />
+                                <span>Download</span>
+                              </a>
+                            </div>
+                          </div>
+                        ) : (
+                          // Generic document preview for other file types
+                          <div className="border border-gray-200 dark:border-dark-3 rounded-lg p-4 bg-gray-50 dark:bg-dark-3">
+                            <div className="flex items-center space-x-2 mb-3">
+                              <DocumentTextIcon className="h-6 w-6 text-gray-500" />
+                              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                                Document: {doc.documentName}
+                              </span>
+                            </div>
+                            <div className="flex space-x-3">
+                              <a 
+                                href={doc.documentUrl} 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="px-4 py-2 bg-blue-600 text-white rounded-md text-sm font-medium hover:bg-blue-700 transition-colors flex items-center space-x-2"
+                              >
+                                <DocumentTextIcon className="h-4 w-4" />
+                                <span>View Document</span>
+                              </a>
+                              <a 
+                                href={doc.documentUrl} 
+                                download={doc.documentName}
+                                className="px-4 py-2 bg-gray-600 text-white rounded-md text-sm font-medium hover:bg-gray-700 transition-colors flex items-center space-x-2"
+                              >
+                                <DocumentTextIcon className="h-4 w-4" />
+                                <span>Download</span>
+                              </a>
+                            </div>
+                          </div>
+                        )}
+                        
+                        {/* Fallback for broken images */}
                         <div className="hidden mt-2 p-3 bg-gray-100 dark:bg-dark-3 rounded text-center">
                           <DocumentTextIcon className="mx-auto h-8 w-8 text-gray-400 mb-2" />
                           <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -725,7 +789,7 @@ const PendingVerification = () => {
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Name</label>
                   <input
                     type="text"
-                    defaultValue={selectedUser?.name || ""}
+                          defaultValue={selectedUser?.name || ""}
                     className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
                   />
                 </div>
@@ -733,7 +797,7 @@ const PendingVerification = () => {
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
                   <input
                     type="email"
-                    defaultValue={selectedUser?.email || ""}
+                          defaultValue={selectedUser?.email || ""}
                     className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
                   />
                 </div>
@@ -741,14 +805,14 @@ const PendingVerification = () => {
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Phone</label>
                   <input
                     type="tel"
-                    defaultValue={selectedUser?.phone || ""}
+                          defaultValue={selectedUser?.phone || ""}
                     className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Gender</label>
                   <select
-                    defaultValue={selectedUser?.gender || ""}
+                          defaultValue={selectedUser?.gender || ""}
                     className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent"
                   >
                     <option value="">Select Gender</option>
@@ -760,7 +824,7 @@ const PendingVerification = () => {
               </div>
               
               {(() => {
-                const details = parseUserDetails(selectedUser?.json || null);
+                      const details = parseUserDetails(selectedUser?.json || null);
                 return (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
@@ -854,6 +918,72 @@ const PendingVerification = () => {
                               >
                                 {doc.documentUrl}
                               </a>
+                              
+                              {/* Document Preview */}
+                              {doc.documentUrl.toLowerCase().match(/\.(jpg|jpeg|png|gif|webp)$/) ? (
+                                // Image preview
+                                <div className="mt-3">
+                                  <img 
+                                    src={doc.documentUrl} 
+                                    alt={doc.documentName}
+                                    className="max-w-full h-auto max-h-32 rounded border"
+                                  />
+                                </div>
+                              ) : doc.documentUrl.toLowerCase().match(/\.pdf$/) ? (
+                                // PDF preview
+                                <div className="mt-3 border border-gray-200 dark:border-dark-3 rounded-lg p-3 bg-gray-50 dark:bg-dark-3">
+                                  <div className="flex items-center space-x-2 mb-2">
+                                    <DocumentTextIcon className="h-5 w-5 text-red-500" />
+                                    <span className="text-xs font-medium text-gray-700 dark:text-gray-300">
+                                      PDF Document
+                                    </span>
+                                  </div>
+                                  <div className="flex space-x-2">
+                                    <a 
+                                      href={doc.documentUrl} 
+                                      target="_blank" 
+                                      rel="noopener noreferrer"
+                                      className="px-3 py-1.5 bg-blue-600 text-white rounded text-xs font-medium hover:bg-blue-700 transition-colors"
+                                    >
+                                      View PDF
+                                    </a>
+                                    <a 
+                                      href={doc.documentUrl} 
+                                      download={doc.documentName}
+                                      className="px-3 py-1.5 bg-gray-600 text-white rounded text-xs font-medium hover:bg-gray-700 transition-colors"
+                                    >
+                                      Download
+                                    </a>
+                                  </div>
+                                </div>
+                              ) : (
+                                // Generic document preview
+                                <div className="mt-3 border border-gray-200 dark:border-dark-3 rounded-lg p-3 bg-gray-50 dark:bg-dark-3">
+                                  <div className="flex items-center space-x-2 mb-2">
+                                    <DocumentTextIcon className="h-5 w-5 text-gray-500" />
+                                    <span className="text-xs font-medium text-gray-700 dark:text-gray-300">
+                                      Document File
+                                    </span>
+                                  </div>
+                                  <div className="flex space-x-2">
+                                    <a 
+                                      href={doc.documentUrl} 
+                                      target="_blank" 
+                                      rel="noopener noreferrer"
+                                      className="px-3 py-1.5 bg-blue-600 text-white rounded text-xs font-medium hover:bg-blue-700 transition-colors"
+                                    >
+                                      View
+                                    </a>
+                                    <a 
+                                      href={doc.documentUrl} 
+                                      download={doc.documentName}
+                                      className="px-3 py-1.5 bg-gray-600 text-white rounded text-xs font-medium hover:bg-gray-700 transition-colors"
+                                    >
+                                      Download
+                                    </a>
+                                  </div>
+                                </div>
+                              )}
                             </div>
                           )}
                           
